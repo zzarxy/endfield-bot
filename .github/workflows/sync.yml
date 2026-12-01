@@ -32,3 +32,10 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Bot health (cron, Discord token)
+        if: always()
+        run: |
+          # Fails the run (GitHub emails the owner) when the worker's last cron hit a problem, e.g. a reset bot token
+          curl -sS --max-time 20 -o health.json -w "%{http_code}" https://endfield-bot.endfield-bot.workers.dev/health > code.txt || true
+          cat health.json; echo
+          test "$(cat code.txt)" = "200"

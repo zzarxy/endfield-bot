@@ -279,6 +279,17 @@ export default {
     if (request.method === "POST") return handle(request, env, ectx);
     const page = legalPage(new URL(request.url).pathname);
     if (page) return new Response(page, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+    if (new URL(request.url).pathname === "/health") {
+      // Last cron result: 200 when it ran within 40 minutes without problems, 503 otherwise (no secrets inside)
+      const row = await env.DB.prepare("SELECT value FROM meta WHERE key = 'health'").first<{ value: string }>();
+      const h = row ? JSON.parse(row.value) : { ok: false, problems: ["no cron run recorded yet"], at: null };
+      const fresh = h.at && Date.now() - Date.parse(h.at) < 40 * 60 * 1000;
+      const ok = h.ok && fresh;
+      return new Response(JSON.stringify({ ...h, fresh: !!fresh, ok }), {
+        status: ok ? 200 : 503,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      });
+    }
     if (new URL(request.url).pathname === "/") {
       return new Response(landingPage(), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
     }
@@ -293,13 +304,28 @@ export default {
         } catch (e) {
           console.log("commands sync error", String(e));
         }
+        // Health is recorded on every run so a broken token (or anything else) is visible at /health
+        // and fails the nightly GitHub workflow instead of silently stopping notifications.
+        const problems: string[] = [];
         try {
           const stats = await syncStats(env);
-          if (stats !== "ok") console.log("stats:", stats);
+          if (stats !== "ok") problems.push(`stats ${stats}`);
         } catch (e) {
-          console.log("stats error", String(e));
+          problems.push(`stats error: ${String(e)}`);
         }
-        await runCron(env);
+        try {
+          await runCron(env);
+        } catch (e) {
+          problems.push(`notifications: ${String(e)}`);
+        }
+        if (problems.some((p) => p.includes("401"))) {
+          problems.push("fix: the Discord bot token changed; run scripts/push-token.ps1 to update the Cloudflare secret");
+        }
+        for (const p of problems) console.log(p);
+        const health = JSON.stringify({ ok: problems.length === 0, problems, at: new Date().toISOString() });
+        await env.DB.prepare("INSERT INTO meta (key, value) VALUES ('health', ?1) ON CONFLICT(key) DO UPDATE SET value = ?1")
+          .bind(health)
+          .run();
       })(),
     );
   },

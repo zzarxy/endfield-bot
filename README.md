@@ -41,6 +41,11 @@ Code: [AGPL-3.0](LICENSE). Game data in `data/` is from the Endfield Talos Wiki 
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); keep the attribution if you reuse it.
 If you run a modified copy as a public bot, the AGPL requires you to publish your changes.
 
+## Bot token
+If the token is reset in the Developer Portal, run `scripts/push-token.ps1` (saves it locally with DPAPI and updates the
+Cloudflare secret `DISCORD_TOKEN`). Otherwise notifications and stats stop silently; `/health` and the nightly
+workflow report it.
+
 ## Support
 Support server: https://discord.gg/rj4GBuFXh4 (linked from `/help` and the policy pages; the link lives in `src/lib/links.ts`).
 

@@ -139,6 +139,11 @@ export async function runCron(env: Env, now = Math.floor(Date.now() / 1000)) {
         // lost access to the channel: back off, disable after 5 failures
         await env.DB.prepare("UPDATE subscriptions SET failures = failures + 1 WHERE id = ?").bind(sub.id).run();
         break;
+      } else if (res.status === 401) {
+        // the bot token itself is invalid: nothing can be posted, stop and let the health check report it
+        throw new Error("Discord rejected the bot token (401) while posting notifications");
+      } else {
+        console.log(`notify: post to channel ${sub.channel_id} failed with ${res.status}`);
       }
     }
   }

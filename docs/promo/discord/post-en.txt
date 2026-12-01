@@ -1,0 +1,16 @@
+Hi! I made a free, **open-source** Discord bot for Endfield — **Endfield Helper** 🔓
+
+• `/operator` `/weapon` `/gear` `/item` `/enemy` — wiki cards (skills, talents, every material)
+• `/factory` — type a product + rate, get the whole AIC chain: machines, raw input/min, power
+• `/banner` `/events` `/reset` — timers shown in **your** timezone
+• 8 languages (EN RU UK ES JA KO ZH), names searchable in any of them
+
+**Why it's safe to try:**
+• Full source code: <https://github.com/zzarxy/endfield-bot> (AGPL-3.0)
+• Slash commands only — it doesn't read messages and asks for no admin rights
+• You can add it just to **your account** (no server admin needed); replies stay private until you press "Show everyone"
+
+Add to your account: <https://discord.com/oauth2/authorize?client_id=1568475342174162947&integration_type=1&scope=applications.commands>
+Site + screenshots: <https://endfield-bot.endfield-bot.workers.dev>
+
+Unofficial fan project, data from the Endfield Talos Wiki (CC BY-SA). Feedback and translation fixes are very welcome!

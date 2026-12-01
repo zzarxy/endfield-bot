@@ -1,0 +1,4 @@
+Hi! I run Endfield Helper, a free and open-source Discord bot (https://github.com/zzarxy/endfield-bot, AGPL-3.0) that reads the Talos Wiki through the Cargo API about once a night, with a descriptive User-Agent and no scraping. Every card links back to the wiki page and the bot credits the wiki under CC BY-SA 4.0. Localized names in 6 languages come straight from your Locales table.
+
+Would you be OK with a mention in your tools/links channel or page? I'm happy to follow any attribution or rate-limit request you have.
+Page: https://endfield-bot.endfield-bot.workers.dev

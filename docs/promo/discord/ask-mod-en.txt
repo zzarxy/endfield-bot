@@ -1,0 +1,6 @@
+Hi! I made a free, open-source Discord bot for Arknights: Endfield (wiki cards, an AIC factory calculator, banner/reset timers in your timezone, 8 languages). Would it be OK to post about it once in a suitable channel here? I couldn't find a self-promo channel and didn't want to break the rules.
+
+Source code: https://github.com/zzarxy/endfield-bot (AGPL-3.0) — slash commands only, it doesn't read messages or need admin permissions.
+Page: https://endfield-bot.endfield-bot.workers.dev
+
+No problem at all if it's a no — thanks for running the server!

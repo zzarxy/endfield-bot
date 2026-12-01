@@ -13,6 +13,7 @@ Measure: `npx wrangler d1 execute endfield-bot --remote --command "SELECT * FROM
 | 11-18 | Talos wiki Discord: ask admins for a tools mention (posts.md #4) | owner posts | todo |
 | 11-19 | r/Discord_Bots: NO post (rule 1 bans advertising bots except as an answer to someone's question); answer questions only | - | dropped |
 | 11-20 | Official Endfield Discord: fan-tools channel (posts.md #1), after reading rules | owner posts | todo |
+| 12-01 | Discord servers list, open-source texts and promo picture: docs/promo/discord.md | owner posts | todo |
 | 11-22 | r/arknights is the Arknights (mobile) sub, off-topic for Endfield and promotion needs mod consent: skip. r/Endfield (191k) and r/ArknightsEndfield (112k) already have the post | - | dropped |
 | 11-24..30 | Regional Discords: ES, RU, JA, KO, ID (posts.md #6) | owner posts | todo |
 | 11-14 | r/ArknightsEndfield post removed by Reddit filter after a link edit; text reverted, still removed: modmail (posts.md #8) | owner sends | todo |
